@@ -95,6 +95,7 @@
     var t = '';
     if (p.tags.indexOf('hit') > -1) t += '<span class="tag tag--hit">Хит</span>';
     if (p.tags.indexOf('new') > -1) t += '<span class="tag tag--new">Новинка</span>';
+    if (p.tags.indexOf('insta') > -1) t += '<span class="tag tag--insta">Instagram</span>';
     return t ? '<div class="card__tags">' + t + '</div>' : '';
   }
 
@@ -505,7 +506,11 @@
     }
     var hits = $('[data-hits]');
     if (hits) {
-      hits.innerHTML = products.filter(function (p) { return p.tags.indexOf('hit') > -1; }).slice(0, 8).map(cardHTML).join('');
+      var featured = products
+        .filter(function (p) { return p.tags.indexOf('hit') > -1; })
+        .sort(function (a, b) { return (b.tags.indexOf('insta') > -1 ? 1 : 0) - (a.tags.indexOf('insta') > -1 ? 1 : 0); })
+        .slice(0, 8);
+      hits.innerHTML = featured.map(cardHTML).join('');
     }
   }
 
